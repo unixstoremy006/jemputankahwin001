@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walimatulurus Firdaus & Aina</title>
+    <!-- Tailwind CSS for modern structure -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair, Special Elite (Typewriter), Great Vibes, Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Special+Elite&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Vintage 70s Themes & Typography */
+        :root {
+            --color-cream: #F4EAD4;
+            --color-paper: #EFE6D0;
+            --color-mustard: #D4A373;
+            --color-brown-dark: #4A3E3D;
+            --color-brown-medium: #8B5E3C;
+            --color-terracotta: #A64B2A;
+            --color-green: #3D5A45;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--color-cream);
+            color: var(--color-brown-dark);
+            background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0), radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            overflow-x: hidden;
+        }
+
+        .font-vintage-title {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.05em;
+        }
+
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-retro-type {
+            font-family: 'Special Elite', monospace;
+        }
+
+        /* Retro Noise and Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Custom Vintage Borders & Woodcuts */
+        .vintage-border {
+            border: 12px double var(--color-brown-medium);
+            padding: 15px;
+            position: relative;
+        }
+
+        .vintage-border::before {
+            content: '✿';
+            position: absolute;
+            top: -10px; left: -10px;
+            background: var(--color-cream);
+            padding: 0 5px;
+            font-size: 20px;
+            color: var(--color-terracotta);
+        }
+
+        /* Envelope Gatefold Animation */
+        #envelope-gate {
+            position: fixed;
+            inset: 0;
+            background-color: var(--color-cream);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .gate-closed {
+            transform: translateY(0);
+        }
+
+        .gate-open {
+            transform: translateY(-100%);
+        }
+
+        /* Vinyl Spin Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .vinyl-spin {
+            animation: spin 4s linear infinite;
+        }
+
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+
+        /* Ribbon/Banner style */
+        .retro-banner {
+            background-color: var(--color-terracotta);
+            color: var(--color-cream);
+            padding: 10px 20px;
+            position: relative;
+            box-shadow: 4px 4px 0px var(--color-brown-dark);
+            transform: rotate(-1deg);
+        }
+
+        /* Card container styled like paper/old mail */
+        .retro-card {
+            background-color: var(--color-paper);
+            box-shadow: 8px 8px 0px rgba(74, 62, 61, 0.15);
+            border: 1px solid rgba(74, 62, 61, 0.2);
+        }
+
+        /* CSS for custom stamp */
+        .stamp-box {
+            border: 3px dashed var(--color-brown-medium);
+            padding: 8px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transform: rotate(5deg);
+        }
+
+        /* Timeline path styles */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -20px;
+            width: 2px;
+            height: 20px;
+            background: dashed var(--color-brown-medium);
+            transform: translateX(-50%);
+        }
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        /* Modal custom styles */
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        body.modal-active {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- Noise Filter Overlay to give vintage camera/paper grain -->
+    <div class="noise-overlay"></div>
+
+    <!-- Retro Background Music Vinyl Widget -->
+    <div class="fixed bottom-4 right-4 z-50 flex items-center gap-3 bg-neutral-900/90 text-amber-100 p-2 rounded-full shadow-2xl border border-amber-800/40">
+        <div id="vinyl-disc" class="w-12 h-12 rounded-full bg-black border-2 border-dashed border-amber-500/50 flex items-center justify-center vinyl-spin vinyl-paused cursor-pointer shadow-lg">
+            <div class="w-4 h-4 rounded-full bg-amber-200 flex items-center justify-center">
+                <div class="w-1 h-1 rounded-full bg-black"></div>
+            </div>
+        </div>
+        <div class="pr-3 text-xs">
+            <p class="font-bold tracking-wider text-[10px] uppercase text-amber-500 font-retro-type">Melodi Nostalgia</p>
+            <p id="music-status" class="text-neutral-300 font-medium text-[9px]">Muzik dimatikan</p>
+        </div>
+        <button id="btn-music-toggle" class="bg-amber-700 hover:bg-amber-600 p-1.5 rounded-full text-white transition-all text-xs" title="Pasang/Henti">
+            <svg id="music-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </button>
+    </div>
+
+    <!-- ENVELOPE GATE (Pembuka Jemputan) -->
+    <div id="envelope-gate" class="gate-closed">
+        <div class="max-w-md w-full mx-4 p-8 retro-card border-4 border-amber-900/40 text-center relative overflow-hidden flex flex-col justify-between min-h-[450px]">
+            <!-- Decorative Corners -->
+            <div class="absolute top-2 left-2 text-xl text-amber-800/40">✿</div>
+            <div class="absolute top-2 right-2 text-xl text-amber-800/40">✿</div>
+            <div class="absolute bottom-2 left-2 text-xl text-amber-800/40">✿</div>
+            <div class="absolute bottom-2 right-2 text-xl text-amber-800/40">✿</div>
+
+            <!-- Stamp & Header -->
+            <div class="flex justify-between items-start">
+                <div class="stamp-box border-amber-800/60 text-amber-800/80 font-retro-type">
+                    KAD UTUSAN<br>POS KAJANG
+                </div>
+                <div class="text-right font-retro-type text-xs text-amber-800/60">
+                    Siri No. 1976/2026
+                </div>
+            </div>
+
+            <!-- Invitation Label -->
+            <div class="my-6">
+                <h3 class="font-retro-type uppercase text-xs tracking-[0.2em] text-stone-600 mb-1">Undangan Walimatulurus</h3>
+                <h1 class="font-cursive text-6xl text-[var(--color-terracotta)]">Firdaus & Aina</h1>
+                <p class="font-retro-type text-xs text-stone-500 mt-2">Sabtu, 15 Ogos 2026</p>
+            </div>
+
+            <!-- Personalized Guest Input -->
+            <div class="border-t-2 border-b-2 border-dashed border-amber-900/20 py-4 my-2">
+                <p class="text-xs uppercase tracking-wider text-amber-900/70 font-semibold mb-2">Khas Buat Tetamu Yang Dihormati:</p>
+                <h2 id="guest-name-gate" class="font-vintage-title text-xl font-bold italic text-amber-900">
+                    Dato'/Datin/Tuan/Puan/Encik/Cik
+                </h2>
+            </div>
+
+            <!-- Open Button -->
+            <button id="btn-open-gate" class="mt-4 bg-[var(--color-terracotta)] text-white font-retro-type uppercase tracking-widest py-3 px-6 rounded shadow-md hover:bg-amber-800 transition-transform active:scale-95 text-xs">
+                Buka Bingkisan Jemputan
+            </button>
+            
+            <p class="text-[9px] font-retro-type text-amber-900/50 mt-4">*Klik untuk membuka kad & memainkan alunan retro</p>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTENT (Only visible or styled normally) -->
+    <main class="max-w-2xl mx-auto px-4 py-8 pb-24 md:py-16">
+
+        <!-- HEADER BANNER & BISMILLAH -->
+        <header class="text-center mb-12">
+            <div class="inline-block mb-4">
+                <!-- Retro Frame Ornament -->
+                <svg class="w-16 h-16 mx-auto text-[var(--color-brown-medium)]" fill="currentColor" viewBox="0 0 100 100">
+                    <path d="M50 0 C25 25, 25 25, 0 50 C25 75, 25 75, 50 100 C75 75, 75 75, 100 50 C75 25, 75 25, 50 0 Z M50 15 C65 35, 65 35, 85 50 C65 65, 65 65, 50 85 C35 65, 35 65, 15 50 C35 35, 35 35, 50 15 Z" />
+                </svg>
+            </div>
+            <!-- Arabic Bismillah Calligraphy (Styled text or neat SVG) -->
+            <div class="font-serif text-lg italic text-amber-900/80 mb-2">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <p class="font-retro-type text-xs uppercase tracking-widest text-amber-900/70">Warkah Undangan Walimatulurus</p>
+        </header>
+
+        <!-- MAIN CARD -->
+        <div class="retro-card p-6 md:p-10 rounded-lg relative border-2 border-dashed border-amber-900/30">
+            
+            <!-- Floral Corner Ornaments (Custom styling) -->
+            <div class="absolute -top-3 -left-3 text-2xl text-[var(--color-terracotta)]">❀</div>
+            <div class="absolute -top-3 -right-3 text-2xl text-[var(--color-terracotta)]">❀</div>
+            <div class="absolute -bottom-3 -left-3 text-2xl text-[var(--color-terracotta)]">❀</div>
+            <div class="absolute -bottom-3 -right-3 text-2xl text-[var(--color-terracotta)]">❀</div>
+
+            <!-- Walimatulurus Title -->
+            <div class="text-center mb-8">
+                <div class="inline-block retro-banner mb-4">
+                    <h1 class="font-vintage-title text-2xl md:text-3xl font-extrabold uppercase tracking-widest">WALIMALUTURUS</h1>
+                </div>
+                <p class="font-vintage-title italic text-xs md:text-sm text-stone-600 mt-2 max-w-md mx-auto leading-relaxed">
+                    "Dengan penuh kesyukuran ke hadrat Ilahi, kami dengan segala hormatnya menjemput:"
+                </p>
+            </div>
+
+            <!-- Parents / Hosts Info -->
+            <div class="text-center my-8">
+                <h3 class="font-vintage-title text-lg font-bold text-amber-950">Encik Ahmad Bin Ismail</h3>
+                <p class="font-cursive text-xl text-stone-500 my-1">&</p>
+                <h3 class="font-vintage-title text-lg font-bold text-amber-950">Puan Siti Aisyah Binti Rahman</h3>
+                
+                <p class="text-xs uppercase tracking-widest text-stone-500 mt-4 font-retro-type">menjemput Dato'/Datin/Tuan/Puan/Encik/Cik</p>
+                
+                <!-- Personalized/Custom Guest Name -->
+                <div class="my-4 inline-block px-6 py-2 border-b-2 border-stone-800 text-center min-w-[250px]">
+                    <span id="guest-name-main" class="font-vintage-title text-xl font-bold text-[var(--color-terracotta)] italic">
+                        Tetamu Kehormat
+                    </span>
+                </div>
+                
+                <p class="text-xs italic text-stone-500 max-w-sm mx-auto leading-relaxed mt-2">
+                    ke majlis perkahwinan putera dan puteri kesayangan kami
+                </p>
+            </div>
+
+            <!-- Couple Names Section -->
+            <div class="text-center my-10 bg-amber-900/5 py-8 px-4 rounded border-t-4 border-b-4 border-amber-900/10">
+                <!-- Groom -->
+                <div>
+                    <h2 class="font-vintage-title text-2xl md:text-3xl font-bold text-amber-950 uppercase tracking-wide">Muhammad Firdaus Bin Ahmad</h2>
+                    <p class="text-xs font-retro-type text-stone-500 mt-1">(Putera kepada Ahmad & Siti Aisyah)</p>
+                </div>
+
+                <!-- Bersama Symbol -->
+                <div class="my-6 flex items-center justify-center gap-4">
+                    <div class="h-[1px] w-12 bg-amber-900/30"></div>
+                    <span class="font-cursive text-4xl text-[var(--color-terracotta)]">dengan</span>
+                    <div class="h-[1px] w-12 bg-amber-900/30"></div>
+                </div>
+
+                <!-- Bride -->
+                <div>
+                    <h2 class="font-vintage-title text-2xl md:text-3xl font-bold text-amber-950 uppercase tracking-wide">Nur Aina Binti Hassan</h2>
+                    <p class="text-xs font-retro-type text-stone-500 mt-1">(Puteri kepada Hassan & Pasangan)</p>
+                </div>
+            </div>
+
+            <!-- Date, Time and Venue Details -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center my-8">
+                <!-- Date Card -->
+                <div class="border border-amber-900/10 p-4 rounded bg-amber-50/50">
+                    <div class="text-xl text-[var(--color-terracotta)] mb-1">📅</div>
+                    <h4 class="font-retro-type text-[10px] uppercase tracking-wider text-stone-500">Tarikh Majlis</h4>
+                    <p class="font-vintage-title font-bold text-sm text-amber-950 mt-1">Sabtu, 15 Ogos 2026</p>
+                    <p class="font-retro-type text-[10px] text-stone-500">(2 Safar 1448H)</p>
+                </div>
+
+                <!-- Time Card -->
+                <div class="border border-amber-900/10 p-4 rounded bg-amber-50/50">
+                    <div class="text-xl text-[var(--color-terracotta)] mb-1">⏰</div>
+                    <h4 class="font-retro-type text-[10px] uppercase tracking-wider text-stone-500">Masa Aturcara</h4>
+                    <p class="font-vintage-title font-bold text-sm text-amber-950 mt-1">11:00 Pagi - 4:00 Petang</p>
+                </div>
+
+                <!-- Venue Card -->
+                <div class="border border-amber-900/10 p-4 rounded bg-amber-50/50">
+                    <div class="text-xl text-[var(--color-terracotta)] mb-1">📍</div>
+                    <h4 class="font-retro-type text-[10px] uppercase tracking-wider text-stone-500">Tempat Majlis</h4>
+                    <p class="font-vintage-title font-bold text-xs text-amber-950 mt-1 leading-normal">
+                        Dewan Seri Impian,<br>
+                        Jalan Melur 8, Taman Indah,<br>
+                        43000 Kajang, Selangor
+                    </p>
+                </div>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="my-10 text-center">
+                <h4 class="font-retro-type text-xs uppercase tracking-[0.2em] text-stone-500 mb-4">Masa Menghitung Hari</h4>
+                <div id="countdown" class="flex justify-center gap-3 md:gap-4">
+                    <div class="bg-amber-950 text-[var(--color-cream)] p-2 md:p-3 rounded shadow min-w-[60px]">
+                        <span id="days" class="font-vintage-title text-lg md:text-2xl font-bold block">00</span>
+                        <span class="text-[9px] uppercase tracking-wider font-retro-type block text-amber-300">Hari</span>
+                    </div>
+                    <div class="bg-amber-950 text-[var(--color-cream)] p-2 md:p-3 rounded shadow min-w-[60px]">
+                        <span id="hours" class="font-vintage-title text-lg md:text-2xl font-bold block">00</span>
+                        <span class="text-[9px] uppercase tracking-wider font-retro-type block text-amber-300">Jam</span>
+                    </div>
+                    <div class="bg-amber-950 text-[var(--color-cream)] p-2 md:p-3 rounded shadow min-w-[60px]">
+                        <span id="minutes" class="font-vintage-title text-lg md:text-2xl font-bold block">00</span>
+                        <span class="text-[9px] uppercase tracking-wider font-retro-type block text-amber-300">Minit</span>
+                    </div>
+                    <div class="bg-amber-950 text-[var(--color-cream)] p-2 md:p-3 rounded shadow min-w-[60px]">
+                        <span id="seconds" class="font-vintage-title text-lg md:text-2xl font-bold block">00</span>
+                        <span class="text-[9px] uppercase tracking-wider font-retro-type block text-amber-300">Saat</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Calendar Add Widget -->
+            <div class="text-center mb-8">
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walimatulurus+Firdaus+%26+Aina&dates=20260815T030000Z/20260815T080000Z&details=Majlis+perkahwinan+Muhammad+Firdaus+%26+Nur+Aina.+Kehadiran+anda+amat+kami+hargai.&location=Dewan+Seri+Impian,+Jalan+Melur+8,+Taman+Indah,+43000+Kajang,+Selangor" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[var(--color-green)] text-white hover:bg-emerald-900 transition-all font-retro-type text-xs px-4 py-2.5 rounded-full shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Semat Pada Google Calendar
+                </a>
+            </div>
+
+            <!-- Itinerary Section -->
+            <div class="my-10 border-t border-b border-dashed border-amber-900/30 py-8">
+                <h3 class="font-vintage-title text-xl font-bold text-center text-amber-950 mb-8 uppercase tracking-widest">Atur Cara Majlis</h3>
+                
+                <div class="max-w-md mx-auto space-y-6">
+                    <!-- Timeline Item 1 -->
+                    <div class="flex items-start gap-4 relative timeline-item pb-4">
+                        <div class="bg-[var(--color-terracotta)] text-white font-retro-type text-[10px] py-1 px-2.5 rounded shadow">
+                            11:00 AM
+                        </div>
+                        <div>
+                            <h4 class="font-vintage-title font-bold text-sm text-stone-800">Ketibaan Tetamu</h4>
+                            <p class="text-xs text-stone-500 mt-0.5">Alunan muzik gamelan & hidangan pembuka selera sedia dinikmati.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="flex items-start gap-4 relative timeline-item pb-4">
+                        <div class="bg-[var(--color-brown-medium)] text-white font-retro-type text-[10px] py-1 px-2.5 rounded shadow">
+                            12:30 PM
+                        </div>
+                        <div>
+                            <h4 class="font-vintage-title font-bold text-sm text-stone-800">Ketibaan Pengantin</h4>
+                            <p class="text-xs text-stone-500 mt-0.5">Menerima perarakan masuk pasangan mempelai diikuti upacara bersanding & makan beradab.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 -->
+                    <div class="flex items-start gap-4 timeline-item">
+                        <div class="bg-stone-600 text-white font-retro-type text-[10px] py-1 px-2.5 rounded shadow">
+                            04:00 PM
+                        </div>
+                        <div>
+                            <h4 class="font-vintage-title font-bold text-sm text-stone-800">Majlis Bersurai</h4>
+                            <p class="text-xs text-stone-500 mt-0.5">Ucapan terima kasih serta pengedaran cenderahati buat tetamu yang budiman.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direction Buttons -->
+            <div class="my-10 text-center">
+                <h4 class="font-retro-type text-xs uppercase tracking-widest text-stone-500 mb-4">Panduan Lokasi Walimatulurus</h4>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://maps.google.com/?q=Dewan+Seri+Impian+Kajang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-stone-800 hover:bg-stone-900 text-white font-retro-type text-xs py-3 px-6 rounded shadow-md transition-all">
+                        🗺️ Google Maps
+                    </a>
+                    <a href="https://waze.com/ul?q=Dewan+Seri+Impian+Kajang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[var(--color-terracotta)] hover:bg-amber-800 text-white font-retro-type text-xs py-3 px-6 rounded shadow-md transition-all">
+                        🚗 Aplikasi Waze
+                    </a>
+                </div>
+            </div>
+
+            <!-- Islamic Quote / Blessing -->
+            <div class="text-center my-8 px-4 py-6 border border-amber-950/10 rounded-lg bg-amber-50/30 italic text-stone-600 text-xs md:text-sm leading-relaxed">
+                "Semoga dengan iringan doa restu, majlis ini diberkati dan dirahmati Allah SWT."
+            </div>
+
+        </div> <!-- /END MAIN CARD -->
+
+        <!-- RSVP POSTCARD (Borang Kehadiran) -->
+        <section class="mt-12">
+            <div class="retro-card p-6 md:p-8 rounded-lg border-2 border-amber-900/30">
+                <div class="flex justify-between items-center border-b-2 border-dashed border-amber-900/20 pb-4 mb-6">
+                    <h3 class="font-vintage-title text-xl font-bold text-[var(--color-terracotta)] uppercase tracking-wider">Hadir & Mohon Doa Restu</h3>
+                    <span class="text-2xl">✉️</span>
+                </div>
+
+                <form id="rsvp-form" class="space-y-4 font-retro-type text-xs">
+                    <div>
+                        <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Nama Tetamu</label>
+                        <input type="text" id="rsvp-name" required class="w-full bg-amber-50 border border-amber-950/30 p-2.5 rounded focus:outline-none focus:ring-1 focus:ring-amber-950 text-stone-800 font-semibold" placeholder="Sila masukkan nama penuh anda">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Kehadiran</label>
+                            <select id="rsvp-status" required class="w-full bg-amber-50 border border-amber-950/30 p-2.5 rounded focus:outline-none focus:ring-1 focus:ring-amber-950 text-stone-800">
+                                <option value="Ya, Sudi Hadir">Ya, Sudi Hadir</option>
+                                <option value="Maaf, Tidak Dapat Hadir">Maaf, Tidak Dapat Hadir</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Jumlah Pasangan/Pax</label>
+                            <select id="rsvp-pax" class="w-full bg-amber-50 border border-amber-950/30 p-2.5 rounded focus:outline-none focus:ring-1 focus:ring-amber-950 text-stone-800">
+                                <option value="1">1 Orang</option>
+                                <option value="2" selected>2 Orang</option>
+                                <option value="3">3 Orang</option>
+                                <option value="4">4 Orang</option>
+                                <option value="5">5 Orang</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Utus Ucapan / Doa (Optional)</label>
+                        <textarea id="rsvp-message" rows="3" class="w-full bg-amber-50 border border-amber-950/30 p-2.5 rounded focus:outline-none focus:ring-1 focus:ring-amber-950 text-stone-800" placeholder="Semoga berkekalan hingga ke anak cucu..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[var(--color-brown-dark)] text-amber-50 hover:bg-neutral-800 py-3 rounded font-bold uppercase tracking-widest transition-transform active:scale-95 shadow-md">
+                        Hantar Kehadiran RSVP
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- RETRO GUESTBOOK DISPLAY (Peti Ucapan) -->
+        <section class="mt-12">
+            <div class="retro-card p-6 rounded-lg border-2 border-amber-900/30">
+                <div class="text-center border-b-2 border-dashed border-amber-900/20 pb-4 mb-6">
+                    <h3 class="font-vintage-title text-lg font-bold text-stone-800 uppercase tracking-widest">Peti Ucapan Tetamu</h3>
+                    <p class="font-retro-type text-[10px] text-stone-500 uppercase mt-1">Daftar Titipan Doa Pengunjung</p>
+                </div>
+
+                <!-- Wishes Feed -->
+                <div id="wishes-container" class="max-h-72 overflow-y-auto space-y-4 pr-2 font-retro-type text-xs">
+                    <!-- Dynamic wishes will be populated here -->
+                    <div class="bg-amber-50/50 p-3 rounded border border-stone-200">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-amber-900">Encik Roslan & Puan Liza</span>
+                            <span class="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">Sudi Hadir</span>
+                        </div>
+                        <p class="text-stone-600 italic">"Selamat pengantin baru Firdaus & Aina! Semoga mahligai yang dibina sentiasa dilimpahi keberkatan, ketenangan, dan cinta berpanjangan hingga ke syurga. Amin."</p>
+                    </div>
+
+                    <div class="bg-amber-50/50 p-3 rounded border border-stone-200">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-amber-900">Fatimah Zawawi</span>
+                            <span class="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">Sudi Hadir</span>
+                        </div>
+                        <p class="text-stone-600 italic">"Alhamdulillah, tahniah Aina! Cantik betul kad jemputan retro ni, nampak klasik sangat. Jumpa di sana nanti ya."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="mt-16 text-center border-t border-amber-950/20 pt-8">
+            <p class="font-cursive text-3xl text-[var(--color-terracotta)]">Terima Kasih</p>
+            <p class="font-retro-type text-[9px] text-stone-500 uppercase tracking-[0.25em] mt-2 leading-relaxed">
+                Daripada ahli keluarga & seluruh kerabat pengantin.<br>
+                Diuruskan secara digital dengan penuh rasa kasih sayang.
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- SUCCESS MODAL (Notis RSVP Berjaya) -->
+    <div id="rsvp-modal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-[2000]">
+        <div class="modal-overlay absolute w-full h-full bg-black/60 backdrop-blur-sm"></div>
+        
+        <div class="modal-container retro-card max-w-sm mx-auto p-6 rounded-lg shadow-2xl z-[2001] text-center border-4 border-amber-800/40 relative">
+            <div class="text-4xl mb-3">📬</div>
+            <h3 class="font-vintage-title text-xl font-bold text-amber-950 uppercase tracking-wider mb-2">Terima Kasih!</h3>
+            <p class="font-retro-type text-xs text-stone-600 leading-relaxed mb-4">
+                Maklum balas RSVP anda berjaya direkodkan dalam sistem arkib walimatulurus kami.
+            </p>
+            <div class="bg-amber-50 p-3 rounded border border-amber-900/20 text-left font-retro-type text-[10px] mb-4 space-y-1">
+                <p><strong>Nama:</strong> <span id="modal-show-name">-</span></p>
+                <p><strong>Status:</strong> <span id="modal-show-status">-</span></p>
+                <p><strong>Pax:</strong> <span id="modal-show-pax">-</span></p>
+            </div>
+            <button id="btn-modal-close" class="bg-[var(--color-terracotta)] text-white hover:bg-amber-800 py-2 px-6 rounded font-retro-type text-xs uppercase tracking-widest transition-transform active:scale-95">
+                Tutup Notis
+            </button>
+        </div>
+    </div>
+
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // 1. MUSIC SYNTHESIZER (NOSTALGIC RETRO CHIPTUNE MELODY)
+        // Self-contained Web Audio API classic Malay melody generator
+        let audioCtx = null;
+        let melodyInterval = null;
+        let isPlaying = false;
+
+        // Classic P. Ramlee style retro synth composition
+        const retroMelody = [
+            { note: "G4", dur: 0.5 }, { note: "C5", dur: 0.5 }, { note: "D5", dur: 0.5 }, { note: "E5", dur: 1.0 },
+            { note: "G5", dur: 0.5 }, { note: "E5", dur: 0.5 }, { note: "C5", dur: 1.5 },
+            { note: "A4", dur: 0.5 }, { note: "D5", dur: 0.5 }, { note: "E5", dur: 0.5 }, { note: "F5", dur: 1.0 },
+            { note: "A5", dur: 0.5 }, { note: "F5", dur: 0.5 }, { note: "D5", dur: 1.5 },
+            { note: "G5", dur: 0.5 }, { note: "F5", dur: 0.5 }, { note: "E5", dur: 0.5 }, { note: "D5", dur: 0.5 },
+            { note: "C5", dur: 1.0 }, { note: "B4", dur: 0.5 }, { note: "A4", dur: 0.5 }, { note: "G4", dur: 1.5 },
+            { note: "A4", dur: 0.5 }, { note: "D5", dur: 0.5 }, { note: "C5", dur: 2.0 }
+        ];
+
+        const noteFreqs = {
+            "G4": 392.00, "A4": 440.00, "B4": 493.88,
+            "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99, "A5": 880.00
+        };
+
+        function startRetroMusic() {
+            if (isPlaying) return;
+            
+            // Check context
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            isPlaying = true;
+            document.getElementById('vinyl-disc').classList.remove('vinyl-paused');
+            document.getElementById('music-status').innerText = "Sedang memainkan melodi...";
+            document.getElementById('music-icon').innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"></path>`;
+
+            let currentStep = 0;
+
+            function playNextNote() {
+                if (!isPlaying) return;
+                
+                let step = retroMelody[currentStep];
+                let freq = noteFreqs[step.note];
+                let duration = step.dur * 0.8; // slightly detached
+
+                // Play synth node (Soft Triangle sound with low-pass filter for vintage lo-fi warmth)
+                let osc = audioCtx.createOscillator();
+                let gainNode = audioCtx.createGain();
+                let filter = audioCtx.createBiquadFilter();
+
+                osc.type = 'triangle';
+                osc.frequency.value = freq;
+
+                // Create warm analog vibe using lowpass filter
+                filter.type = 'lowpass';
+                filter.frequency.value = 1200;
+
+                // Volume envelope for dynamic sound
+                gainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 0.05);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                osc.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+
+                // Setup next play event
+                melodyInterval = setTimeout(() => {
+                    currentStep = (currentStep + 1) % retroMelody.length;
+                    playNextNote();
+                }, step.dur * 600); // tempo timing mapping
+            }
+
+            playNextNote();
+        }
+
+        function stopRetroMusic() {
+            isPlaying = false;
+            if (melodyInterval) clearTimeout(melodyInterval);
+            document.getElementById('vinyl-disc').classList.add('vinyl-paused');
+            document.getElementById('music-status').innerText = "Muzik dimatikan";
+            document.getElementById('music-icon').innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>`;
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                stopRetroMusic();
+            } else {
+                startRetroMusic();
+            }
+        }
+
+        document.getElementById('btn-music-toggle').addEventListener('click', toggleMusic);
+        document.getElementById('vinyl-disc').addEventListener('click', toggleMusic);
+
+
+        // 2. PARSE GUEST NAME FROM URL PARAMETER
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Initialize custom guest values
+        const rawGuestName = getQueryParam('nama') || getQueryParam('to');
+        if (rawGuestName) {
+            const cleanName = decodeURIComponent(rawGuestName);
+            document.getElementById('guest-name-gate').innerText = cleanName;
+            document.getElementById('guest-name-main').innerText = cleanName;
+        }
+
+
+        // 3. ENVELOPE OPEN GATE TRIGGER
+        document.getElementById('btn-open-gate').addEventListener('click', () => {
+            const gate = document.getElementById('envelope-gate');
+            gate.classList.remove('gate-closed');
+            gate.classList.add('gate-open');
+            
+            // Auto start playing ambient synthesizer tune
+            setTimeout(() => {
+                startRetroMusic();
+                // Destroys gate element from taking space layout
+                setTimeout(() => {
+                    gate.style.display = 'none';
+                }, 1000);
+            }, 300);
+        });
+
+
+        // 4. RETRO COUNTDOWN TIMER (Wedding Date: 15 August 2026)
+        const targetWeddingDate = new Date("Aug 15, 2026 11:00:00").getTime();
+
+        const updateCountdown = setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetWeddingDate - now;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            if (difference < 0) {
+                clearInterval(updateCountdown);
+                document.getElementById("countdown").innerHTML = "<div class='text-amber-950 font-bold uppercase tracking-widest font-vintage-title'>Selamat Pengantin Baru! Majlis Sedang Berlangsung</div>";
+            } else {
+                document.getElementById("days").innerText = String(days).padStart(2, '0');
+                document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+                document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+                document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+            }
+        }, 1000);
+
+
+        // 5. RSVP INTERACTIVE & GUESTBOOK SAVING
+        // Fetch saved wishes from localStorage to keep history
+        const savedWishesKey = 'walimatulurus_wishes_1976';
+        let customWishes = JSON.parse(localStorage.getItem(savedWishesKey)) || [];
+
+        const wishesContainer = document.getElementById('wishes-container');
+
+        // Function to render all wishes
+        function renderWishes() {
+            // Keep default initial hardcoded sample list
+            let initialHTML = `
+                <div class="bg-amber-50/50 p-3 rounded border border-stone-200">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-amber-900">Encik Roslan & Puan Liza</span>
+                        <span class="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">Sudi Hadir</span>
+                    </div>
+                    <p class="text-stone-600 italic">"Selamat pengantin baru Firdaus & Aina! Semoga mahligai yang dibina sentiasa dilimpahi keberkatan, ketenangan, dan cinta berpanjangan hingga ke syurga. Amin."</p>
+                </div>
+                <div class="bg-amber-50/50 p-3 rounded border border-stone-200">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-amber-900">Fatimah Zawawi</span>
+                        <span class="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">Sudi Hadir</span>
+                    </div>
+                    <p class="text-stone-600 italic">"Alhamdulillah, tahniah Aina! Cantik betul kad jemputan retro ni, nampak klasik sangat. Jumpa di sana nanti ya."</p>
+                </div>
+            `;
+
+            // Append custom wishes from localStorage
+            customWishes.forEach(item => {
+                const statusBadge = item.status === 'Ya, Sudi Hadir' 
+                    ? '<span class="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">Sudi Hadir</span>'
+                    : '<span class="text-[9px] bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded">Tidak Hadir</span>';
+
+                initialHTML = `
+                    <div class="bg-amber-100/70 p-3 rounded border-2 border-amber-900/10">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-amber-950">${escapeHTML(item.name)}</span>
+                            ${statusBadge}
+                        </div>
+                        ${item.message ? `<p class="text-stone-700 italic">"${escapeHTML(item.message)}"</p>` : ''}
+                    </div>
+                ` + initialHTML; // Prepend new wishes to the top
+            });
+
+            wishesContainer.innerHTML = initialHTML;
+        }
+
+        // Simple HTML Escaper
+        function escapeHTML(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // RSVP Form Submission Handler
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('rsvp-name').value;
+            const status = document.getElementById('rsvp-status').value;
+            const pax = document.getElementById('rsvp-pax').value;
+            const message = document.getElementById('rsvp-message').value;
+
+            // Save new wish locally
+            customWishes.push({ name, status, message });
+            localStorage.setItem(savedWishesKey, JSON.stringify(customWishes));
+
+            // Rerender wishes list
+            renderWishes();
+
+            // Populate success modal values
+            document.getElementById('modal-show-name').innerText = name;
+            document.getElementById('modal-show-status').innerText = status;
+            document.getElementById('modal-show-pax').innerText = status === 'Ya, Sudi Hadir' ? `${pax} Orang` : 'Tiada';
+
+            // Show Custom Modal (instead of bad alert popups)
+            toggleModal();
+
+            // Clear RSVP Input form
+            document.getElementById('rsvp-form').reset();
+        });
+
+        // 6. MODAL TOGGLES
+        const modal = document.getElementById('rsvp-modal');
+        const modalCloseBtn = document.getElementById('btn-modal-close');
+
+        function toggleModal() {
+            modal.classList.toggle('opacity-0');
+            modal.classList.toggle('pointer-events-none');
+            document.body.classList.toggle('modal-active');
+        }
+
+        modalCloseBtn.addEventListener('click', toggleModal);
+        document.querySelector('.modal-overlay').addEventListener('click', toggleModal);
+
+        // Initial setup execution
+        renderWishes();
+
+    </script>
+</body>
+</html>
